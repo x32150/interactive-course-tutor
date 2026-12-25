@@ -14,7 +14,7 @@ An Antigravity skill that turns a folder of PDF/PPTX course materials — and yo
    - **Fast Cram (`速刷模式`)**: concise concept + diagram + full worked solution + 1 highest-yield exam trap immediately.
 3. **Structured 5-Part Lesson Blueprint**:
    - Overview & classification table
-   - Concept-by-concept deep dive (plain analogies + step-by-step traces + clean `generative_ui` diagrams)
+   - **Concept-by-concept & problem-by-problem visual diagrams**: 2–4 compact, textbook-grade inline `generative_ui` diagrams woven directly next to each concept and tutorial problem (register/bit layouts, before/after traces, number-line range maps, memory-cell pointer steps, and visual feedback inside quiz cards)
    - Comparison / exam cheat-sheet table (`考试速记表`)
    - Exam-type drills (**Calculation** shortcuts, **Drawing** checklists, **Coding** within the allowed instruction subset)
    - Scored end-of-lesson quiz (`随堂检查`) with **clickable radio / `0`/`1` flag-toggle cards attached directly at the bottom of every lesson** (never split into a separate turn)

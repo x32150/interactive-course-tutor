@@ -43,3 +43,13 @@ Best for: immediately after grading a lesson (`第X课批改：5/5分`) or when 
 ## Pattern 6: Guided Hint Ladder + Calculation Self-Check
 Best for: numeric tutorial problems (memory capacity, chip count, hex address range `End - Start + 1`, physical address `SA × 16 + EA`).
 - Controls: compact input boxes + `核对` button (pinpoints exact mistake), graded hint ladder (`提示 1 思路` → `提示 2 线索`), and hidden `查看完整解析` toggle.
+
+## Pattern 7: Number-Line / Range & Bit-Layout Map (Architecture & Intuition)
+Best for: signed vs unsigned overflow (`CF` vs `OF` on `-128..+127` vs `0..255`), `FLAGS` 16-bit register layout (`D15..D0`), 8086 register splitting (`AX = AH | AL`), and 64-bit C data type size/range bars.
+- Layout: clean horizontal bar/strip diagram (`140–220px` tall) showing exact bit positions or value boundaries with highlighted safe vs overflow zones (`var(--success)` vs `var(--error)`).
+- Interactive control: optional hover/click on any bit or range zone to display its 1-line meaning and exam rule.
+
+## Multi-Diagram Pacing Rule
+- Prefer **multiple small, single-purpose diagrams (160–340px tall each)** placed directly next to the exact concept or problem step they explain, rather than cramming everything into one overcrowded dashboard.
+- Whenever walking through a tutorial problem or grading a mistake, attach a **problem-specific visual trace** (showing the exact numbers, carries, memory cells, or address boundaries of that problem).
+
