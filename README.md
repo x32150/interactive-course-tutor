@@ -7,7 +7,8 @@ An Antigravity skill that turns a folder of PDF/PPTX course materials into a ste
 ## Features
 
 - **Auto-split into lessons**: Recursively scans PDF/PPTX course folders, notes duplicate/missing weeks, and builds a compact ordered roadmap.
-- **Strict length budget**: Keeps every tutoring turn concise (120–280 Chinese words outside the widget), focusing on **1 concept or 1 problem** per turn.
+- **Knowledge first, problem second**: Always explains the prerequisite concepts, intuition, and a tiny worked example *before* tackling the matching tutorial problem.
+- **Balanced length budget**: Thorough yet scannable explanations (350–700 Chinese words outside the widget), focusing on **1 concept + 1 matching problem** per turn.
 - **Plain-language teaching flow**: Analogy first → map to exact slide terms & page citations → 1-line rule of thumb → 1 common trap alert.
 - **Adaptive recovery**: When the learner says "看不懂", drops one abstraction level with a smaller micro-example and fresh analogy.
 - **Rich inline interactive UI** (see [`references/widget-patterns.md`](references/widget-patterns.md)):
@@ -46,8 +47,8 @@ Or jump straight to a specific tutorial:
 把 PDF/PPTX 课程文件夹变成**分课互动私教体验**：
 
 1. **自动分课**：扫描全部课件，合并重复周次、标注缺失内容，生成简洁路线图。
-2. **控制篇幅**：每次讲解正文控制在合理长度（约 6–12 行），不一次性堆砌大段文字。
-3. **先说人话**：生活类比 → 对照原图与英文术语（带页码）→ 一句话口诀 → 1 个高频易错点。
+2. **先讲知识再讲题**：每次固定先讲清前置知识、通俗类比和小例子热身，再带你做对应的课件/作业题。
+3. **合理充实篇幅**：讲解正文控制在 **350–700 字**（结构清晰、分块易读），既不敷衍也不堆砌大段文字。
 4. **互动图解**：配合 Antigravity 内置 `generative_ui`，生成可点击切换、分步动画、高亮、分级提示与自测核对的内联 HTML 小组件。
 
 ### 安装
