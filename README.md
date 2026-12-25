@@ -17,7 +17,7 @@ An Antigravity skill that turns a folder of PDF/PPTX course materials — and yo
    - Concept-by-concept deep dive (plain analogies + step-by-step traces + clean `generative_ui` diagrams)
    - Comparison / exam cheat-sheet table (`考试速记表`)
    - Exam-type drills (**Calculation** shortcuts, **Drawing** checklists, **Coding** within the allowed instruction subset)
-   - Scored end-of-lesson quiz (`随堂检查`) with **clickable radio / `0`/`1` flag-toggle cards**
+   - Scored end-of-lesson quiz (`随堂检查`) with **clickable radio / `0`/`1` flag-toggle cards attached directly at the bottom of every lesson** (never split into a separate turn)
 4. **Grading, Targeted Remediation & Optional `study-progress.md`**:
    - Generates a per-question grading table (`题目 | 你的答案 | 正确答案 | 得分`).
    - Missed items trigger **`重点拆解`** (before/after diagram + analogy) + **`再测你一下`** (1–2 micro-questions).
