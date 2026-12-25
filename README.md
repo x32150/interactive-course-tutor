@@ -1,31 +1,27 @@
 # Interactive Course Tutor
 
-An Antigravity skill that turns a folder of PDF/PPTX course materials into a structured, **lesson-by-lesson interactive course** — combining concept-first explanations, crisp before/after inline diagrams, exam cheat-sheet tables, scored end-of-lesson quizzes, targeted mistake remediation, and visual progress tracking (powered by `generative_ui`).
+An Antigravity skill that turns a folder of PDF/PPTX course materials — and your official exam syllabus — into a structured, **lesson-by-lesson interactive course** with concept-first explanations, crisp before/after inline diagrams, clickable scored quiz cards, Drawing/Coding exam drills, targeted mistake remediation, optional cross-session progress persistence, and visual progress tracking (powered by `generative_ui`).
 
 ---
 
-## Teaching Workflow
+## Core Capabilities
 
-1. **Auto-Split Into Lessons**: Scans all PDF/PPTX files in your course folder, notes duplicates or missing weeks, and builds an ordered lesson roadmap (`第1课`, `第2课`, ...).
-2. **Structured Lesson Delivery (Concept First → Practice)**:
-   - **Overview & Classification Table**: Groups key concepts, instructions, registers, or formulas up front.
-   - **Concept-by-Concept Deep Dive**: Plain-language/code analogies + concrete worked examples with step-by-step traces + clean inline visual diagrams (`generative_ui`).
-   - **Comparison & Exam Cheat Sheet**: Side-by-side distinction tables (`考试速记表` / `A vs B 对比`).
-   - **Slide/Tutorial Problem Bridge**: Connects concepts directly to your real course slides with physical page citations.
-   - **Scored End-of-Lesson Quiz (`随堂检查`)**: Interactive quiz cards or scored short-answer checks.
-3. **Grading + Targeted Remediation + Progress Tracking**:
-   - Outputs a structured grading table (`题目 | 你的答案 | 正确答案 | 得分`).
-   - **Missed a question?** Automatically triggers **`重点拆解`** (before/after visual diagram + analogy) followed by **`再测你一下`** (1–2 targeted micro-questions) until mastered.
-   - **Mastered the lesson?** Renders a **`学习进度跟踪` progress bar widget** + next-lesson preview.
-
-## Visual Patterns (`references/widget-patterns.md`)
-
-- **Bit-Cell / Register Movement Diagrams** (before/after bit boxes + colored carry/shift arrows)
-- **Memory-Cell & Pointer Trace Diagrams** (`SI↓` / `DI↓` step-by-step playback with match/mismatch highlights)
-- **Data-Flow & Relationship Diagrams** (e.g., `DS:SI → AL → ES:DI`, `2×4 Decoder → 4×16 DRAM Array`)
-- **Interactive Scored Quiz Cards (`随堂检查`)**
-- **Learning Progress Tracker (`学习进度跟踪`)**
-- **Guided Hint Ladder + Calculation Self-Check**
+1. **Exam-Scope-First Course Split**:
+   - Reads any exam syllabus/guidelines first and crops the roadmap to the exact tested scope.
+   - Clearly tags **tested ranges**, **skipped weeks**, **missing local files**, and exam format weights (e.g., Calculations / Drawing / Coding).
+2. **Dual Pace Modes (`精学模式` vs `速刷模式`)**:
+   - **Deep Mastery (default)**: concept + visual diagram → clickable quiz → grading table → targeted visual remediation + re-test → progress update.
+   - **Fast Cram (`速刷模式`)**: concise concept + diagram + full worked solution + 1 highest-yield exam trap immediately.
+3. **Structured 5-Part Lesson Blueprint**:
+   - Overview & classification table
+   - Concept-by-concept deep dive (plain analogies + step-by-step traces + clean `generative_ui` diagrams)
+   - Comparison / exam cheat-sheet table (`考试速记表`)
+   - Exam-type drills (**Calculation** shortcuts, **Drawing** checklists, **Coding** within the allowed instruction subset)
+   - Scored end-of-lesson quiz (`随堂检查`) with **clickable radio / `0`/`1` flag-toggle cards**
+4. **Grading, Targeted Remediation & Optional `study-progress.md`**:
+   - Generates a per-question grading table (`题目 | 你的答案 | 正确答案 | 得分`).
+   - Missed items trigger **`重点拆解`** (before/after diagram + analogy) + **`再测你一下`** (1–2 micro-questions).
+   - With your permission, saves a lightweight `study-progress.md` in your course folder (lesson status + `错题本`) so new conversations can seamlessly resume or run **`只刷错题`**.
 
 ## Installation (Antigravity)
 
@@ -35,29 +31,31 @@ git clone https://github.com/x32150/interactive-course-tutor.git ~/.gemini/confi
 
 Start a new conversation in Antigravity so it automatically discovers the skill.
 
-## Usage
+## Usage Examples
 
 ```text
-用 interactive-course-tutor 扫描当前文件夹，自动分课，然后从第 1 课开始，按“先讲知识+图解+速记表+随堂检查”的节奏带我学。
+用 interactive-course-tutor，先按我发给你的考试大纲扫描当前文件夹并裁剪分课，然后从第一课开始带我学。
+```
+
+```text
+开启速刷模式，直接带我过 Week 4 的画图题和必考题。
+```
+
+```text
+读取 study-progress.md，继续上次进度 / 只刷错题。
 ```
 
 ---
 
 ## 中文简介
 
-把 PDF/PPTX 课程文件夹变成一套**结构化互动私教课**：
+把 PDF/PPTX 课程文件夹 + 考试大纲变成一套**按考纲精准裁剪的互动私教课**：
 
-1. **自动分课**：扫描全部课件，合并重复周次、标注缺失内容，按顺序生成课程路线图。
-2. **完整单课节奏（先讲知识，再做题）**：
-   - 知识总览 / 分类表
-   - 逐个概念精讲（大白话/代码类比 + 完整例子逐步追踪 + 清爽内联图解）
-   - 横向对比 / 考试速记表
-   - 对应课件/Tutorial 题目衔接（带物理页码）
-   - 随堂检查（带分值，支持互动选择题卡或计算题作答）
-3. **批改 + 错题可视化拆解 + 补测 + 进度条**：
-   - 交卷后给出逐题得分表（`题目 | 你的答案 | 正确答案 | 得分`）
-   - 有错题立刻做**前后状态对比图解拆解** + **1–2 道变式补测**，真正搞懂再进下一课
-   - 通过后展示**学习进度跟踪条**和下一课预告
+1. **考纲优先裁剪**：自动标出 **必考精确范围 / 跳过周次 / 本地缺失课件**，贴合卷面题型（计算 / 画图 / 编程）。
+2. **精学 / 速刷双节奏**：默认先讲知识+图解+点选测验+错题拆解补测；赶时间随时切换“速刷模式”直接看带图完整解析。
+3. **可点击互动图解与测验卡**：位格移动图、内存指针追踪图、数据流/电路图、**可点选单选/标志位 `0/1` 开关测验卡**、学习进度条（基于 Antigravity `generative_ui`）。
+4. **画图题 & 编程题专项套路**：画图题带分步画图清单与得分点自检；编程题严格限定在考纲指定指令集内拆解。
+5. **可选跨对话进度本（`study-progress.md`）**：经你同意后在课程目录记录进度和错题本，换新对话也能一键续学或“只刷错题”。
 
 ### 安装
 
