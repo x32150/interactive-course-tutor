@@ -1,34 +1,43 @@
-# Interactive Widget Patterns
+# Interactive Widget & Visual Diagram Patterns
 
 Use these patterns when building inline HTML widgets for `interactive-course-tutor`. Always follow the `generative_ui` skill constraints (transparent body, semantic CSS tokens, `<= 450px` inline height, min `12px` font size, no nested scroll containers).
 
-## Pattern A: Step-by-Step Walkthrough Bar
-Best for: derivations, instruction cycles, address multiplexing, decoding sequences, memory read/write timing.
-- Controls: `上一步` / `下一步` buttons + step indicator (`1 / 4`) + clickable step dots.
-- Visual: SVG or structured block diagram where only the active stage uses `--primary` stroke/accent and inactive stages dim to `opacity: 0.4`.
-- Bottom 1-line caption updates per step with plain Chinese wording.
+## Visual Style Principles
+- **Clean & airy**: rounded cell boxes (`rx="5"`/`rx="6"`), clear directional arrows, monospaced data/hex/binary labels.
+- **Consistent semantic color coding** (works in both light & dark themes via opacity/CSS vars):
+  - Source / Input / Active control: `var(--primary)`
+  - Destination / Match / Success / Active row: `var(--success)`
+  - Carry / Intermediate / Special register (`CF`, `AL`): `var(--warning)` or `var(--accent)`
+  - Mismatch / Error / Trap: `var(--error)`
+  - Inactive / Sleeping / Unselected: `var(--border)` with `opacity: 0.4`
 
-## Pattern B: Interactive Switch / Bit Toggle Lab
-Best for: decoders, multiplexers, bank selection (`A17/A16`), logic gates, control signals, truth tables.
-- Controls: clickable `0` / `1` bit pills or row selector buttons.
-- Visual: live-highlighted signal path + active component/chip bank lit up (`--success` / `--primary`) while unselected paths show `休眠` / dimmed.
-- Readout: shows resulting binary/hex address range or output value dynamically.
+---
 
-## Pattern C: Focus Highlight & Layer Inspector
-Best for: complex textbook diagrams (CPU datapath, RAM internal organization, cache structure).
-- Controls: compact pill buttons (`全部` / `地址` / `数据` / `控制` or equivalent domain layers).
-- Visual: clicking a layer highlights matching wires/blocks and dims everything else (`opacity: 0.3`).
-- Optional term strip: hovering or clicking a label shows a 1-line plain Chinese explanation of that abbreviation (e.g., `RAS̅ = 行地址选通`).
+## Pattern 1: Bit-Cell / Register Movement Diagram (Before → After)
+Best for: shift & rotate instructions (`SHL`, `SHR`, `SAR`, `ROL`, `ROR`, `RCL`, `RCR`), binary encoding, IEEE 754 fields, carry flag (`CF`) tracing.
+- Layout: two horizontal rows of square monospaced bit boxes (Top = `执行前`, Bottom = `执行后`), plus a separate `CF` box on the left/right.
+- Arrows: crisp right-angle colored arrows showing exactly which bit enters `CF` and which bit fills the vacated position (with a short Chinese label like `最高位进入 CF`, `原 CF 进入最低位`).
+- Interactive control: `执行一次` / `重置` or step toggle (`第1次` / `第2次`).
 
-## Pattern D: Guided Hint Ladder + Self-Check
-Best for: tutorial/homework problems, numeric calculations, chip counts, address ranges.
-- Controls:
-  1. Compact numeric/choice inputs + `核对` button with targeted feedback (point out the specific mistake instead of just "错误").
-  2. Two-step hint buttons: `提示 1` (direction/analogy) → `提示 2` (exact formula/place to look).
-  3. `查看解析` toggle (hidden by default) showing step-by-step calculation + slide page citation.
-- Keep the hint/solution box concise (`3–5` lines max) so expanding it never blows past the inline height cap.
+## Pattern 2: Memory-Cell & Pointer Trace Diagram
+Best for: string instructions (`MOVSB`, `LODSB`, `STOSB`, `SCASB`, `CMPSB`), repeat prefixes (`REP`, `REPE`, `REPNE`), array/stack/queue/cache traversal, address range mapping.
+- Layout: horizontal row of memory cells (`[A][B][C][D][E]` or `[?][?][?][?][?]`) with hex addresses underneath (`2000H`, `2001H`, ...) and a pointer arrow (`SI↓` or `DI↓`) above the current cell.
+- Highlighting: matched/written cells in `var(--success)`, mismatched cells in `var(--error)`, current pointer cell in `var(--primary)`.
+- Interactive control: `上一步` / `下一步` buttons + step indicator (`初始` → `第1次` → `第2次` → `第3次`) + live `CX` / `DI` / `ZF` readout strip.
 
-## Pattern E: Interactive Calculator / Formula Explorer
-Best for: capacity math ($2^n \times w$), memory expansion, address-range subtraction (`End - Start + 1`), CPI/speedup, IEEE 754 fields.
-- Controls: sliders or dropdowns for key parameters (e.g., chip size, bus width, address bits).
-- Visual: live breakdown bar showing how each parameter maps to the final formula step-by-step.
+## Pattern 3: Data-Flow & Concept Relationship Diagram
+Best for: showing how 2–3 related instructions or hardware blocks connect (e.g., `DS:SI --LODSB--> AL --STOSB--> ES:DI` with `MOVSB` arching across the top; or CPU ↔ Bus ↔ Memory; or 2×4 Decoder → 4×16 DRAM Array).
+- Layout: 2–3 rounded block cards connected by labeled arrows, with optional clickable tabs or `0`/`1` switch pills to light up the active path.
+
+## Pattern 4: Scored Interactive Quiz Card (`随堂检查`)
+Best for: end-of-lesson `3–5` question objective checks.
+- Layout: compact numbered question list with clickable radio-option pills, a single primary `提交批改` button, and a `重置` button.
+- Behavior: upon click, computes score (`X / N 分`), marks each item `✓` / `✗` inline, shows a 1-line reason for any wrong choice, and keeps height compact (use 3–5 tight questions or paginate 1-by-1 if longer so inline height stays `<= 450px`).
+
+## Pattern 5: Learning Progress Tracker (`学习进度跟踪`)
+Best for: immediately after grading a lesson (`第X课批改：5/5分`).
+- Layout: compact vertical list of lessons with status icons (`✓` mastered in `var(--success)`, `●` in progress in `var(--primary)`, `○` upcoming in `var(--muted-foreground)`), score badges (`5/5`, `7/10`), and a horizontal progress bar showing overall course completion percentage.
+
+## Pattern 6: Guided Hint Ladder + Self-Check (For Calculation Problems)
+Best for: tutorial numeric problems (memory capacity, chip count, hex address range `End - Start + 1`, CPI/speedup).
+- Controls: compact input boxes + `核对` button (pinpoints exact mistake), two-step hint buttons (`提示 1 思路` → `提示 2 线索`), and hidden `查看完整解析` toggle.
