@@ -29,12 +29,15 @@ Best for: instruction relationships (`DS:SI --LODSB--> AL --STOSB--> ES:DI`), ha
 - Layout: clean rounded blocks with labeled arrows + clickable layer highlights (`地址` / `数据` / `控制`) or step-by-step drawing checklist pills (`① 算边界` → `② 标容量` → `③ 查方向`) that progressively reveal each part of the target diagram.
 
 ## Pattern 4: Clickable Scored Quiz Card (`随堂检查` — Radio & Bit-Toggle Modes)
-Best for: end-of-lesson `3–5` question objective checks and flag-prediction drills (`CF/OF/SF/ZF/PF/AF`).
+Best for: end-of-lesson `3–5` question objective checks, flag-prediction drills (`CF/OF/SF/ZF/PF/AF`), and verification re-tests.
 - Layout:
   - **Radio mode**: compact question stem + horizontal pill options (radio-like buttons) per question.
   - **Flag-toggle mode**: clickable `0` / `1` toggle pills for `CF`, `OF`, `SF`, `ZF`, `PF`, `AF` so the learner never has to type out 6 flag strings by hand.
   - Bottom bar: primary `提交批改` button + `重置` button + live score readout (`X / N 分`).
-- Behavior: clicking `提交批改` grades all items locally, marks each `✓` / `✗` inline, and reveals a crisp 1-line reason under any missed item. If there are > 3 questions, use compact `Q1 / Q2 / Q3` step tabs so inline height stays `<= 450px` without nested scrolling.
+- Behavior:
+  - Clicking `提交批改` grades all items locally, marks each `✓` / `✗` inline, renders a compact visual verification strip + crisp reason under any missed item.
+  - **Auto-Diagnosis Bridge (for Heavy Misses `< 60%` or `≥ 2` mistakes)**: Each question carries a hidden `conceptTag` (e.g., `有符号溢出 OF`, `低4位半进位 AF`). Once graded, if the score is below 60% (or ≥ 2 items missed), show a warm highlighted banner listing the inferred weak concepts + a 1-click **`复制错题诊断发给老师`** button (copying a short summary like `本次测验得分 2/6，错题涉及：OF 有符号溢出、AF 半进位，请帮我重新讲解并出复测题`), so the user can trigger the AI tutor's full Re-Teaching → Verification loop in one click!
+  - If there are > 3 questions, use compact `Q1 / Q2 / Q3` step tabs so inline height stays `<= 450px` without nested scrolling.
 
 ## Pattern 5: Learning Progress Tracker (`学习进度跟踪`)
 Best for: immediately after grading a lesson (`第X课批改：5/5分`) or when resuming from `study-progress.md`.

@@ -69,22 +69,29 @@ Follow this 5-part lesson blueprint:
    - Inside clickable quiz cards, when a question is graded, also render a compact **visual verification strip** (e.g., highlighted bit cells, carry markers, or memory-cell pointer positions) right inside the feedback area so the user sees *why* immediately.
    - For multi-step derivations, drawings, or coding tasks that cannot be reduced to clicks, keep them numbered with point values (`第1题 (2分)`...) right at the bottom of the lesson and wait for the user's reply (unless in `速刷模式`).
 
-## 4. Grading, Targeted Remediation & Progress Loop
+## 4. Grading, Root-Cause Diagnosis, Re-Teaching & Mastery Verification Loop
 
-When the user finishes a quiz or submits answers:
+When the user finishes a quiz or shares their quiz results / answers:
 
 1. **批改总览 (`第X课批改：得分/总分`)**: Always show a clean grading table (`题目 | 你的答案 | 正确答案 | 得分`).
-2. **如果全对或已掌握**:
+2. **分支 A · 达标掌握（`≥ 80%` 或全对）**:
    - Render a compact **`学习进度跟踪` progress widget** (via `generative_ui`) showing completed lessons (`✓`), scores, current/next lesson, and a visual progress bar.
    - Give a 3–5 row **下一课预告表** and invite the user to start the next lesson.
-3. **如果有错题（Targeted Remediation Loop）**:
+3. **分支 B · 少量错题（仅错 1 题，约 `60%–79%`）**:
    - Never just print the right answer and move on.
-   - Add **`重点拆解`** for each missed question: pinpoint the exact first error, draw a **before-vs-after visual diagram** + a plain-language/code analogy.
-   - Immediately follow with **`再测你一下`** (`1–2` short changed-condition micro-questions targeting that exact mistake).
-   - Once passed, update the progress tracker and offer the next lesson.
-4. **当用户说“看不懂”时**:
+   - Add **`重点拆解`** for the missed question: pinpoint the exact first error, draw a **before-vs-after visual diagram** + a plain-language/code analogy (zero skipped steps, with small-text slide citation).
+   - Immediately follow with **`再测你一下`** (`1–2` short changed-condition micro-questions targeting that exact mistake). Once passed, update the progress tracker and offer the next lesson.
+4. **分支 C · 错题过多（得分 `< 60%` 或连续错 `≥ 2` 个核心点）—— 自动触发“反推知识点 → 降维重讲 → 验收复测”闭环**:
+   - **暂停进入下一课**（除非用户明确说跳过），严格执行以下三步闭环：
+     1. **① 反推不会的知识点（Root-Cause Diagnosis）**：综合所有错题，推断学生真正卡住的底层知识点或前置缺口（不要只报题号，要指出本质原因，如“十六进制拆二进制不熟”“把无符号 `CF` 和有符号 `OF` 混用”“算区间漏了 `±1`”），输出一张简洁诊断表：`错题 | 推算出的薄弱知识点 / 前置缺口 | 对应课件页码`。
+     2. **② 降维重新精讲（Targeted Re-Teaching）**：**严禁把上一轮原话复读一遍！** 只针对推算出的薄弱点，从更基础的角度重新讲透：换更简单的数字、换一个新的生活/代码类比、按老师板书视角**零跳步**逐步手算，并配一张直击该误区的**全新内联图解**（附小字课件页码 `<sub>...</sub>`）。
+     3. **③ 换题验收复测（Verification Re-Test）**：紧跟在本轮重讲末尾，附上一张**全新变式题的可点击验收测验卡**（同考点、换数字/换条件，绝不照抄原题靠死记硬背过关），明确标出过关标准（如 `全对或 ≥ 80% 即解锁下一课`）。
+   - **闭环验收**：
+     - 复测达标 → 肯定进步，在 `study-progress.md`（若已开启）中把该知识点标记为 `已攻克`，更新进度条并解锁下一课。
+     - 复测仍未达标 → 继续收窄范围，只抓 **1 个最底层的原子知识点** 单独拆解 + 1 道微型题确认，直到真正学会。
+5. **当用户说“看不懂”时**:
    - Never repeat the same explanation verbatim.
-   - Drop one abstraction level immediately: smaller numbers, a step-by-step before/after diagram, and a simpler analogy, then check understanding with 1 tiny question.
+   - Drop one abstraction level immediately: smaller numbers, a step-by-step zero-skip-step blackboard trace + before/after diagram, and a simpler analogy, then verify understanding with 1 tiny question.
 
 ## 5. Optional Cross-Session Progress File (`study-progress.md`)
 
