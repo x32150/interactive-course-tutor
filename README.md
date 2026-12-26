@@ -12,8 +12,10 @@ An Antigravity skill that turns a folder of PDF/PPTX course materials — and yo
 2. **Dual Pace Modes (`精学模式` vs `速刷模式`)**:
    - **Deep Mastery (default)**: concept + visual diagram → clickable quiz → grading table → targeted visual remediation + re-test → progress update.
    - **Fast Cram (`速刷模式`)**: concise concept + diagram + full worked solution + 1 highest-yield exam trap immediately.
-3. **Structured 5-Part Lesson Blueprint**:
-   - Overview & classification table
+3. **Teacher-Voice, Zero-Skip-Step 5-Part Lesson Blueprint**:
+   - **Inline small-text slide citations**: Every key concept, formula, and worked example carries a subtle inline citation (`<sub>（来源：文件名 p. X / Slide Y）</sub>`) right after it so you can verify against the original slides effortlessly.
+   - **Zero-skip-step explanations & math**: Teaches from a real classroom teacher's perspective — never skips intermediate carries/borrows, base conversions, formula substitutions, or hidden prerequisites.
+   - Overview & classification table (with slide page column)
    - **Concept-by-concept & problem-by-problem visual diagrams**: 2–4 compact, textbook-grade inline `generative_ui` diagrams woven directly next to each concept and tutorial problem (register/bit layouts, before/after traces, number-line range maps, memory-cell pointer steps, and visual feedback inside quiz cards)
    - Comparison / exam cheat-sheet table (`考试速记表`)
    - Exam-type drills (**Calculation** shortcuts, **Drawing** checklists, **Coding** within the allowed instruction subset)
@@ -53,9 +55,10 @@ Start a new conversation in Antigravity so it automatically discovers the skill.
 
 1. **考纲优先裁剪**：自动标出 **必考精确范围 / 跳过周次 / 本地缺失课件**，贴合卷面题型（计算 / 画图 / 编程）。
 2. **精学 / 速刷双节奏**：默认先讲知识+图解+点选测验+错题拆解补测；赶时间随时切换“速刷模式”直接看带图完整解析。
-3. **可点击互动图解与测验卡**：位格移动图、内存指针追踪图、数据流/电路图、**可点选单选/标志位 `0/1` 开关测验卡**、学习进度条（基于 Antigravity `generative_ui`）。
-4. **画图题 & 编程题专项套路**：画图题带分步画图清单与得分点自检；编程题严格限定在考纲指定指令集内拆解。
-5. **可选跨对话进度本（`study-progress.md`）**：经你同意后在课程目录记录进度和错题本，换新对话也能一键续学或“只刷错题”。
+3. **老师视角 · 绝不跳步 + 知识点小字溯源**：像真实课堂板书一样一步步带算（进制转换、借位进位、公式代入、前置知识绝不跳步），并在每个核心知识点/公式后面附上小字课件出处（如 `<sub>（来源：文件名 p. X / Slide Y）</sub>`），随时可回翻原课件核对。
+4. **可点击互动图解与测验卡**：位格移动图、内存指针追踪图、数据流/电路图、**可点选单选/标志位 `0/1` 开关测验卡**、学习进度条（基于 Antigravity `generative_ui`）。
+5. **画图题 & 编程题专项套路**：画图题带分步画图清单与得分点自检；编程题严格限定在考纲指定指令集内拆解。
+6. **可选跨对话进度本（`study-progress.md`）**：经你同意后在课程目录记录进度和错题本，换新对话也能一键续学或“只刷错题”。
 
 ### 安装
 
