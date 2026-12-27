@@ -6,15 +6,16 @@ An Antigravity skill that turns a folder of PDF/PPTX course materials — and yo
 
 ## Core Capabilities
 
-1. **Exam-Scope-First Course Split**:
+1. **Exam-Scope-First, Fine-Grained Course Split**:
    - Reads any exam syllabus/guidelines first and crops the roadmap to the exact tested scope.
    - Clearly tags **tested ranges**, **skipped weeks**, **missing local files**, and exam format weights (e.g., Calculations / Drawing / Coding).
+   - **Splits generously (1–2 core concepts per lesson)** rather than cramming a full week into a shallow summary.
 2. **Dual Pace Modes (`精学模式` vs `速刷模式`)**:
    - **Deep Mastery (default)**: concept + visual diagram → clickable quiz → grading table → targeted visual remediation + re-test → progress update.
    - **Fast Cram (`速刷模式`)**: concise concept + diagram + full worked solution + 1 highest-yield exam trap immediately.
 3. **Teacher-Voice, Zero-Skip-Step 5-Part Lesson Blueprint**:
    - **Inline small-text slide citations**: Every key concept, formula, and worked example carries a subtle inline citation (`<sub>（来源：文件名 p. X / Slide Y）</sub>`) right after it so you can verify against the original slides effortlessly.
-   - **Zero-skip-step explanations & math**: Teaches from a real classroom teacher's perspective — never skips intermediate carries/borrows, base conversions, formula substitutions, or hidden prerequisites.
+   - **Deep 6-layer concept teaching (never a 3-line skim)**: Every new method/concept is unpacked thoroughly — Motivation (*why it exists*) → Analogy + Real Underlying Mechanism → Symbol-by-Symbol Definition + Inline Citation → Zero-Skip-Step Worked Example(s) → Edge Cases & "What If?" Contrast → Red-Highlighted Exam Trap + Memory Hook.
    - Overview & classification table (with slide page column)
    - **Concept-by-concept & problem-by-problem visual diagrams**: 2–4 compact, textbook-grade inline `generative_ui` diagrams woven directly next to each concept and tutorial problem (register/bit layouts, before/after traces, number-line range maps, memory-cell pointer steps, and visual feedback inside quiz cards)
    - Comparison / exam cheat-sheet table (`考试速记表`)
@@ -55,9 +56,9 @@ Start a new conversation in Antigravity so it automatically discovers the skill.
 
 把 PDF/PPTX 课程文件夹 + 考试大纲变成一套**按考纲精准裁剪的互动私教课**：
 
-1. **考纲优先裁剪**：自动标出 **必考精确范围 / 跳过周次 / 本地缺失课件**，贴合卷面题型（计算 / 画图 / 编程）。
-2. **精学 / 速刷双节奏**：默认先讲知识+图解+点选测验+错题拆解补测；赶时间随时切换“速刷模式”直接看带图完整解析。
-3. **老师视角 · 绝不跳步 + 重点标红 + 小字溯源**：像真实课堂板书一样一步步带算（进制转换、借位进位、公式代入、前置知识绝不跳步）；关键结论、必考公式与高频踩坑点**精准标红**醒目提醒；每个核心知识点/公式后面附上小字课件出处（如 `<sub>（来源：文件名 p. X / Slide Y）</sub>`），随时可回翻原课件核对。
+1. **考纲优先 + 精细分课（宁可多分几课，绝不走马观花）**：自动标出 **必考精确范围 / 跳过周次 / 本地缺失课件**；每课只聚焦 **1–2 个核心概念/方法**，把大章节拆细讲透。
+2. **精学 / 速刷双节奏**：默认先讲透知识+图解+点选测验+错题拆解补测；赶时间随时切换“速刷模式”直接看带图完整解析。
+3. **老师视角 · 6 层深讲绝不几行带过 + 重点标红 + 小字溯源**：每个新方法严格按 **“为什么需要它 → 通俗类比+底层原理 → 逐符号拆解与小字页码出处 → 零跳步完整演练 → 边界/反例对比 → 标红考坑+记忆口诀”** 6 层讲透，进制转换、借位进位、公式代入与前置知识绝不跳步。
 4. **可点击互动图解与动态题量测验卡（含一键错题诊断桥接）**：位格移动图、内存指针追踪图、数据流/电路图、**可点选单选/标志位 `0/1` 开关测验卡**、学习进度条；**题量随课程体量动态变化**（微型课 `1–2` 题、常规课 `3–5` 题、综合大课 `6–8` 题、复测按薄弱点数精准出题），若错题较多卡片自动汇总薄弱点并支持一键复制发给老师触发重讲。
 5. **错题反推 → 降维重讲 → 变式验收闭环**：如果测验得分 `< 60%` 或连错多个核心点，**自动暂停进下一课**，根据错题反推真正没掌握的底层知识点，换更简单的例子+新图解零跳步重讲，再出**全新变式复测题**验收学会后再解锁下一课。
 6. **画图题 & 编程题专项套路**：画图题带分步画图清单与得分点自检；编程题严格限定在考纲指定指令集内拆解。
