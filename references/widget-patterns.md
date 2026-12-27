@@ -2,16 +2,28 @@
 
 Use these patterns when building inline HTML widgets for `interactive-course-tutor`. Always follow the `generative_ui` skill constraints (transparent body, semantic CSS tokens, `<= 450px` inline height, min `12px` font size, no nested scroll containers).
 
-## Visual Style Principles
-- **Clean & airy**: rounded cell boxes (`rx="5"`/`rx="6"`), clear directional arrows, monospaced data/hex/binary labels.
+## Visual Style & Accuracy Gates (Mandatory)
+- **Clean & airy**: rounded cell boxes (`rx="5"`/`rx="6"`), explicit directional arrows (`<marker>`), monospaced data/hex/binary/coordinate labels.
+- **Top-right safe zone**: ALWAYS put `pr-10` on the widget's top header/control bar so titles, scores, or buttons NEVER collide with Antigravity's floating top-right expand button (`↗`).
+- **Real math only (no faked curves)**: Any mathematical plot MUST compute `mapX(x)` / `mapY(y)` in JavaScript, sample the true function `f(x)` across 80+ points, and derive every point, drop-line, and tangent/secant intersection from exact equations—never hand-code guessed Bézier curves or floating dots!
+- **Step-by-step over clutter**: Never dump 3 overlapping iterations onto one static plot. Provide `上一步` / `下一步` playback (with numbered arrows `① → ② → ③`) and a live synced formula readout strip underneath.
 - **Consistent semantic color coding** (works in both light & dark themes via semantic CSS tokens):
-  - Source / Input / Active control: `var(--primary)`
-  - Destination / Match / Success / Active row: `var(--success)`
-  - Carry / Intermediate / Sign bit / Special register (`CF`, `AL`): `var(--warning)` or `var(--accent)`
-  - Mismatch / Error / Overflow / Trap: `var(--error)`
-  - Inactive / Sleeping / Unselected: `var(--border)` with `opacity: 0.4`
+  - Source / Input / Active control / Curve: `var(--primary)`
+  - Destination / Match / True root / Success: `var(--success)`
+  - Tangent / Carry / Intermediate / Sign bit: `var(--warning)` or `var(--accent)`
+  - Mismatch / Error / Overflow / Blow-up trap: `var(--error)`
+  - Inactive / Past step / Gridline: `var(--border)` with `opacity: 0.4`
 
 ---
+
+## Pattern 8: Mathematically Computed Function / Numerical-Method Lab
+Best for: Newton's method, bisection, secant method, fixed-point iteration, Taylor approximation, derivatives/integrals, probability curves.
+- Coordinate system: explicit `xMin..xMax`, `yMin..yMax`, `mapX(x)` / `mapY(y)` helpers, labeled x/y axes, numeric ticks, subtle gridlines.
+- Curve & geometry: true sampled `<polyline>` of `f(x)`, exact point `(p_n, f(p_n))` guaranteed to sit on the curve, exact tangent segment from `(p_n, f(p_n))` to `(p_{n+1}, 0)` with directional arrowhead, and explicit coordinate + slope labels.
+- Interactive controls:
+  1. `上一步` / `下一步` step buttons (`Step 0: 选初值 p₀` → `Step 1: 找点 (p₀, f(p₀))` → `Step 2: 沿切线滑到 p₁` → `Step 3: 重复到 p₂`) — never tangle all iterations on screen before the student clicks!
+  2. Optional **`初值 p₀` slider** (or `翻车反例 p₀ = 0` button) so the student can *drag* `p₀` and feel why `f'(p₀) = 0` sends the horizontal tangent to infinity!
+  3. Live synced **formula readout bar** right below the SVG (`当前公式代入 + 误差变化`) so every visual arrow matches one exact equation.
 
 ## Pattern 1: Bit-Cell / Register Movement & Flags Diagram (Before → After)
 Best for: shift & rotate instructions (`SHL`, `SHR`, `SAR`, `ROL`, `ROR`, `RCL`, `RCR`), 8/16-bit binary addition flags (`CF, OF, SF, ZF, PF, AF`), IEEE 754 fields.

@@ -122,8 +122,19 @@ To preserve progress across new conversations:
   3. **Mistake Log (`错题本`)**: short bullet list of missed concepts/questions with slide citations and status (`待复盘` / `已攻克`), enabling one-command **`只刷错题`** sessions before the exam.
 - Update `study-progress.md` after each completed lesson or graded quiz.
 
-## 6. Source Grounding & Visual Standards
+## 6. Source Grounding & Strict Visual Quality Gates
 
 - Read the actual lecture, tutorial, **and** solution pages (if supplied) before teaching or grading. Visually inspect figures/tables in PDFs whenever pin labels, subscripts, overbars (`CS̅`, `RAS̅`), or arrows matter.
 - Keep physical PDF page citations distinct from slide numbers when they differ. Never fabricate course facts, exam weights, or solution steps.
-- Every inline `generative_ui` widget must follow minimalist visual standards: rounded boxes, crisp arrows, semantic color coding (`--primary`, `--success`, `--warning`, `--accent`, `--error`), transparent body (`bg-transparent p-0 m-0`), Tailwind CDN (`https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js`), no outer card wrapper, no viewport heights (`h-screen`/`100vh`), no nested scroll boxes, `>= 12px` text (including SVG `<text>`), and target `<= 450px` height inline (use a standalone artifact if genuinely taller).
+- **Zero fake geometry — mathematically computed plots ONLY (严禁手写假曲线与目测坐标)**:
+  - For any math/physics/numerical-analysis diagram (function curves, tangent lines, secants, integrals, convergence, distributions): **NEVER** hand-code approximate Bézier curves or guessed pixel coordinates!
+  - Always define explicit domain/range (`xMin..xMax`, `yMin..yMax`), write real JS mapping functions `mapX(x)` / `mapY(y)`, sample the true formula `f(x)` across 80–120 points, and compute every dot `(p, f(p))`, vertical drop line, and tangent line `y = f(p) + f'(p)(x - p)` **from the exact math** so dots sit 100% on the curve and tangents visibly graze the curve and hit the exact x-intercept!
+  - Always include **labeled axes, tick marks, subtle gridlines, and explicit coordinate/slope callouts** (e.g., `(1, -1)`, `斜率 f'(1) = 2`).
+- **Step-by-step playback over tangled static drawings (动态分步演进，禁止把所有步骤糊在一起)**:
+  - Any multi-step process (Newton's method, bisection, pointer loops, bit shifts, sorting, state transitions) MUST provide **`上一步` / `下一步` (Step 0 → 1 → 2 → ...)** controls or interactive parameter sliders (`拖动初值 p₀`).
+  - Only highlight the **current step's numbered arrows (`①` → `②` → `③`)**, dim past steps, hide future steps until clicked, and sync a **live step-by-step formula/readout strip** right below the SVG so the geometry and formula lock together 1-to-1.
+  - **Visual Insight Test**: Never add a decorative sketch that teaches nothing. Every diagram must answer *"What can the student SEE and manipulate here that text alone can't show?"* Quality > quantity (1–2 accurate interactive labs beat 4 sloppy drawings).
+- **Anti-collision & `generative_ui` layout gates**:
+  - **Reserve `pr-10` on the top control/header bar** of every inline widget so top-right text/buttons NEVER overlap Antigravity's floating expand button (`↗`).
+  - Offset nearby point labels cleanly (above/below/leader lines or step-focus zoom) so labels never pile on top of each other.
+  - Strictly follow `generative_ui` rules: transparent body (`bg-transparent p-0 m-0`), Tailwind CDN (`https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js`), semantic CSS tokens (`--card`, `--border`, `--foreground`, `--muted-foreground`, `--primary`, `--accent`, `--success`, `--warning`, `--error`), no outer card wrapper, no viewport heights (`h-screen`/`100vh`), no nested scroll boxes, `>= 12px` text (including SVG `<text>`), and target `<= 450px` height inline (use a standalone artifact if genuinely taller).
