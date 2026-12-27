@@ -21,7 +21,7 @@ An Antigravity skill that turns a folder of PDF/PPTX course materials — and yo
    - Comparison / exam cheat-sheet table (`考试速记表`)
    - Exam-type drills (**Calculation** shortcuts, **Drawing** checklists, **Coding** within the allowed instruction subset)
    - **Red highlighting for key points & traps**: Selectively highlights critical formulas, exam rules, and fatal traps in red (via KaTeX `\textcolor{#dc2626}{\textbf{...}}` in prose and `var(--error)` inside interactive widgets) so high-yield points stand out immediately.
-   - **Dynamic end-of-lesson quiz (`随堂检查`)**: Scales question count automatically to lesson density (`1–2` for micro concepts, `3–5` for standard lessons, `6–8` for heavy multi-part chapters, `1` fresh variant per weak point for re-tests) with **clickable radio / `0`/`1` flag-toggle cards attached directly at the bottom of every lesson**.
+   - **High-volume dynamic end-of-lesson quiz (`随堂检查`)**: Scales question count automatically to lesson density (`4–5` for micro concepts, `6–10` for standard lessons, `10–15` for heavy multi-part chapters, `2` fresh variants per weak point for re-tests) with a balanced **30% concept / 40% core calculation & trace / 30% edge-case & trap** mix, delivered inside a paginated **clickable radio / `0`/`1` flag-toggle card attached directly at the bottom of every lesson**.
 4. **Smart Grading, Root-Cause Diagnosis, Re-Teaching & Verification Loop**:
    - Generates a per-question grading table (`题目 | 你的答案 | 正确答案 | 得分`).
    - **Minor misses (1 wrong)**: Triggers **`重点拆解`** (before/after diagram + analogy) + **`再测你一下`** (1–2 micro-questions).
@@ -59,7 +59,7 @@ Start a new conversation in Antigravity so it automatically discovers the skill.
 1. **考纲优先 + 精细分课（宁可多分几课，绝不走马观花）**：自动标出 **必考精确范围 / 跳过周次 / 本地缺失课件**；每课只聚焦 **1–2 个核心概念/方法**，把大章节拆细讲透。
 2. **精学 / 速刷双节奏**：默认先讲透知识+图解+点选测验+错题拆解补测；赶时间随时切换“速刷模式”直接看带图完整解析。
 3. **老师视角 · 6 层深讲绝不几行带过 + 重点标红 + 小字溯源**：每个新方法严格按 **“为什么需要它 → 通俗类比+底层原理 → 逐符号拆解与小字页码出处 → 零跳步完整演练 → 边界/反例对比 → 标红考坑+记忆口诀”** 6 层讲透，进制转换、借位进位、公式代入与前置知识绝不跳步。
-4. **可点击互动图解与动态题量测验卡（含一键错题诊断桥接）**：位格移动图、内存指针追踪图、数据流/电路图、**可点选单选/标志位 `0/1` 开关测验卡**、学习进度条；**题量随课程体量动态变化**（微型课 `1–2` 题、常规课 `3–5` 题、综合大课 `6–8` 题、复测按薄弱点数精准出题），若错题较多卡片自动汇总薄弱点并支持一键复制发给老师触发重讲。
+4. **可点击互动图解与高题量动态测验卡（含一键错题诊断桥接）**：真坐标数学绘图 + 指针/位格/电路互动图 + 学习进度条；**随堂测验题量翻倍并随课程体量动态变化**（微型课 `4–5` 题、常规课 `6–10` 题、综合大课 `10–15` 题、复测每个薄弱点配 `2` 道全新变式题），按「30% 概念辨析 + 40% 核心运算/追踪 + 30% 边界考坑」配题；卡片内用紧凑 `Q1..QN` 标签分页不撑爆高度，错题较多时自动汇总薄弱点并支持一键复制发给老师触发重讲。
 5. **错题反推 → 降维重讲 → 变式验收闭环**：如果测验得分 `< 60%` 或连错多个核心点，**自动暂停进下一课**，根据错题反推真正没掌握的底层知识点，换更简单的例子+新图解零跳步重讲，再出**全新变式复测题**验收学会后再解锁下一课。
 6. **画图题 & 编程题专项套路**：画图题带分步画图清单与得分点自检；编程题严格限定在考纲指定指令集内拆解。
 7. **可选跨对话进度本（`study-progress.md`）**：经你同意后在课程目录记录进度和错题本，换新对话也能一键续学或“只刷错题”。
