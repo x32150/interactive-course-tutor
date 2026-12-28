@@ -3,10 +3,14 @@
 Use these patterns when building inline HTML widgets for `interactive-course-tutor`. Always follow the `generative_ui` skill constraints (transparent body, semantic CSS tokens, `<= 450px` inline height, min `12px` font size, no nested scroll containers).
 
 ## Visual Style & Accuracy Gates (Mandatory)
-- **Clean & airy**: rounded cell boxes (`rx="5"`/`rx="6"`), explicit directional arrows (`<marker>`), monospaced data/hex/binary/coordinate labels.
+- **Textbook-grade polish (Brilliant.org / 3Blue1Brown aesthetic)**: rounded boxes (`rx="6"`), soft translucent semantic tints (`color-mix(in srgb, var(--primary) 12%, transparent)`), fine subtle background grids, clear legend dots, explicit directional arrows (`<marker>`), and `tabular-nums` monospaced labels.
+- **Smooth micro-motion (`0.25s` transitions)**: Apply smooth CSS transitions (`transition: all 0.25s ease` on SVG positions/opacity/highlights) so pointers slide cleanly across memory cells and active blocks glow smoothly instead of snapping harshly. Never add heavy 3D/particle gimmicks.
 - **Top-right safe zone**: ALWAYS put `pr-10` on the widget's top header/control bar so titles, scores, or buttons NEVER collide with Antigravity's floating top-right expand button (`↗`).
 - **Real math only (no faked curves)**: Any mathematical plot MUST compute `mapX(x)` / `mapY(y)` in JavaScript, sample the true function `f(x)` across 80+ points, and derive every point, drop-line, and tangent/secant intersection from exact equations—never hand-code guessed Bézier curves or floating dots!
-- **Step-by-step over clutter**: Never dump 3 overlapping iterations onto one static plot. Provide `上一步` / `下一步` playback (with numbered arrows `① → ② → ③`) and a live synced formula readout strip underneath.
+- **Smart interactivity (Auto-Play + Zoom + Custom Input)**:
+  - Multi-step diagrams include `← 上一步` / `下一步 →` **plus** a `▶ 播放 / ⏸ 暂停` button (~1s/step) and a synced live formula readout strip underneath.
+  - Dense convergence/detail plots include a `🔍 局部放大` toggle when points crowd together.
+  - Calculation/method labs include a compact custom-input box or slider so the learner can test **their own homework numbers** and watch both the diagram and step-by-step math update live.
 - **Consistent semantic color coding** (works in both light & dark themes via semantic CSS tokens):
   - Source / Input / Active control / Curve: `var(--primary)`
   - Destination / Match / True root / Success: `var(--success)`
@@ -21,9 +25,10 @@ Best for: Newton's method, bisection, secant method, fixed-point iteration, Tayl
 - Coordinate system: explicit `xMin..xMax`, `yMin..yMax`, `mapX(x)` / `mapY(y)` helpers, labeled x/y axes, numeric ticks, subtle gridlines.
 - Curve & geometry: true sampled `<polyline>` of `f(x)`, exact point `(p_n, f(p_n))` guaranteed to sit on the curve, exact tangent segment from `(p_n, f(p_n))` to `(p_{n+1}, 0)` with directional arrowhead, and explicit coordinate + slope labels.
 - Interactive controls:
-  1. `上一步` / `下一步` step buttons (`Step 0: 选初值 p₀` → `Step 1: 找点 (p₀, f(p₀))` → `Step 2: 沿切线滑到 p₁` → `Step 3: 重复到 p₂`) — never tangle all iterations on screen before the student clicks!
-  2. Optional **`初值 p₀` slider** (or `翻车反例 p₀ = 0` button) so the student can *drag* `p₀` and feel why `f'(p₀) = 0` sends the horizontal tangent to infinity!
-  3. Live synced **formula readout bar** right below the SVG (`当前公式代入 + 误差变化`) so every visual arrow matches one exact equation.
+  1. `← 上一步` / `下一步 →` + **`▶ 播放 / ⏸ 暂停`** auto-play (`Step 0: 选初值 p₀` → `Step 1: 找点 (p₀, f(p₀))` → `Step 2: 沿切线滑到 p₁` → `Step 3: 重复到 p₂`) — never tangle all iterations on screen before the student steps/plays!
+  2. **`🔍 局部放大`** button to zoom smoothly into the tight convergence zone around the root whenever `p₁`, `p₂`, and the true root sit close together.
+  3. **`初值 p₀` slider / custom input** (plus `翻车反例` button) so the student can plug in their own homework values and feel why `f'(p₀) = 0` sends the horizontal tangent to infinity!
+  4. Live synced **formula readout bar** right below the SVG (`当前公式代入 + 误差变化`) so every visual arrow matches one exact equation.
 
 ## Pattern 1: Bit-Cell / Register Movement & Flags Diagram (Before → After)
 Best for: shift & rotate instructions (`SHL`, `SHR`, `SAR`, `ROL`, `ROR`, `RCL`, `RCR`), 8/16-bit binary addition flags (`CF, OF, SF, ZF, PF, AF`), IEEE 754 fields.
